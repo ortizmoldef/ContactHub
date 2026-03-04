@@ -1,0 +1,66 @@
+<div class="min-h-screen bg-gray-100 flex justify-center py-8">
+
+  <!-- Contenedor tipo móvil -->
+  <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold text-gray-800">Contactos</h2>
+      <button
+        (click)="addContact()"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm px-4 py-2 rounded-lg transition">
+        + Nuevo
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center text-gray-500">
+      Cargando contactos...
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="error" class="text-center text-red-500">
+      {{ error }}
+    </div>
+
+    <!-- Lista vacía -->
+    <div *ngIf="!loading && contacts.length === 0"
+         class="text-center text-gray-400">
+      No hay contactos disponibles.
+    </div>
+
+    <!-- Lista de contactos -->
+    <div *ngFor="let contact of contacts"
+         class="bg-gray-50 rounded-xl p-4 mb-4 shadow-sm hover:shadow-md transition">
+
+      <div>
+        <h3 class="text-lg font-semibold text-gray-800">
+          {{ contact.name }}
+        </h3>
+        <p class="text-sm text-gray-500">
+          {{ contact.email }}
+        </p>
+        <p class="text-sm text-gray-500">
+          {{ contact.phone }}
+        </p>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex gap-2 mt-4">
+        <button
+          (click)="editContact(contact.id)"
+          class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-sm text-black py-2 rounded-lg transition">
+          Editar
+        </button>
+
+        <button
+          (click)="deleteContact(contact.id)"
+          class="flex-1 bg-red-500 hover:bg-red-600 text-sm text-white py-2 rounded-lg transition">
+          Eliminar
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
